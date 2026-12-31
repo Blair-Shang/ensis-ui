@@ -1056,6 +1056,16 @@ describe('RsTable', () => {
     expect(wrapper.find('.rs-table__cell--fixed').exists()).toBe(true)
   })
 
+  it('paints body cells on an opaque table surface so fixed columns stay covered on hover', () => {
+    const css = readFileSync('src/components/table/style/rs-table.css', 'utf8')
+    expect(css).toMatch(
+      /\.rs-table__row \.rs-table__td,\s*\.rs-table__row \.rs-table__cell--fixed \{[^}]*background-color:\s*var\(--rs-table-body-bg\);[^}]*background-image:\s*linear-gradient\(var\(--rs-table-row-bg\),\s*var\(--rs-table-row-bg\)\);/s,
+    )
+    expect(css).toMatch(
+      /\.rs-table__td--gutter \{[^}]*background-color:\s*var\(--rs-table-body-bg\);/s,
+    )
+  })
+
   it('renders summary slot in footer', () => {
     const wrapper = mount(RsTable, {
       props: { columns, data },

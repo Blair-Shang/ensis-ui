@@ -207,9 +207,13 @@
 .rs-table__row {
   --rs-table-row-bg: var(--rs-table-body-bg);
 }
+/* 单元格底色必须不透明。固定列靠它挡住滚到下面的列；
+   --rs-table-row-hover 默认跟半透明 --rs-item-hover，直接铺上去会透出隐藏列。
+   先铺表体底色，再叠行底色，半透明悬停也能合成不透明。 */
 .rs-table__row .rs-table__td,
 .rs-table__row .rs-table__cell--fixed {
-  background-color: var(--rs-table-row-bg);
+  background-color: var(--rs-table-body-bg);
+  background-image: linear-gradient(var(--rs-table-row-bg), var(--rs-table-row-bg));
 }
 .rs-table--scroll-x .rs-table__table {
   width: max-content;
@@ -518,7 +522,11 @@
   z-index: 2;
   outline: 1px solid var(--rs-primary);
   outline-offset: -1px;
-  background: var(--rs-table-row-bg, var(--rs-table-body-bg));
+  background-color: var(--rs-table-body-bg);
+  background-image: linear-gradient(
+    var(--rs-table-row-bg, var(--rs-table-body-bg)),
+    var(--rs-table-row-bg, var(--rs-table-body-bg))
+  );
   box-shadow: none;
 }
 .rs-table__td--focused:not(.rs-table__td--editing) {
@@ -586,7 +594,11 @@
   background: var(--rs-table-gutter-bg);
 }
 .rs-table__td--gutter {
-  background: color-mix(in srgb, var(--rs-border) 8%, var(--rs-table-row-bg, var(--rs-table-body-bg)));
+  background-color: var(--rs-table-body-bg);
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--rs-border) 8%, var(--rs-table-row-bg, var(--rs-table-body-bg))),
+    color-mix(in srgb, var(--rs-border) 8%, var(--rs-table-row-bg, var(--rs-table-body-bg)))
+  );
 }
 .rs-table-edit-gutter {
   position: relative;
